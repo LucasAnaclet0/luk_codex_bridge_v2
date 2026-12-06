@@ -32,7 +32,21 @@
       "fingerprint": null,
       "attempts": 0,
       "evidence": []
+    },
+    "guard": {
+      "dependencies": [
+        "validator"
+      ],
+      "state": "published_pending_integration",
+      "fingerprint": "git:931b768d728338c98427fe9ab2b5dd9c6e543826:267cc607f69f5b38086c23f7b0ee2b3773116f6a",
+      "attempts": 1,
+      "evidence": {
+        "implementation_blob": "931b768d728338c98427fe9ab2b5dd9c6e543826",
+        "test_blob": "267cc607f69f5b38086c23f7b0ee2b3773116f6a",
+        "result": "Published files read back; prior 3/3 test result reported in conversation, not independently rerun this round.",
+        "limitations": "Cooperative locking, external trusted pin required; integration and network isolation unverified."
+      }
     }
   },
-  "next": "Recover original inventory plan parameters from durable records; independently review validator provenance and concurrency limitations. No VPS mutation."
+  "next": "Integrate guard with DEV progress writer and verify independent tests; recover exact inventory parameters only on material new evidence."
 }
