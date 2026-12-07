@@ -46,7 +46,29 @@
         "result": "Published files read back; prior 3/3 test result reported in conversation, not independently rerun this round.",
         "limitations": "Cooperative locking, external trusted pin required; integration and network isolation unverified."
       }
+    },
+    "integration": {
+      "dependencies": [
+        "validator",
+        "guard"
+      ],
+      "state": "tested_published_pending_readback",
+      "fingerprint": "sha256:71dd0f0b46dda5c1bbcbf47b9533ca0bcdad4984550c6d6405f4b38b84537c58:2e0d0600ee05e748eb9138ec2e5b07a407831fcc6eb5517c738544e4d6a60575",
+      "attempts": 1,
+      "blocker": null,
+      "evidence": {
+        "commits": [
+          "adc9291fdeaadc5866efbda58235a0b7eaf7927b",
+          "e0fa37bb7bfa2b02ba19779a6d18845e37e1568b"
+        ],
+        "dependencies_blobs": [
+          "cfc45f99de14de3213811abbe7dea54b058360fd",
+          "931b768d728338c98427fe9ab2b5dd9c6e543826"
+        ],
+        "result": "2/2 unittest, 0.030s; two actual forked writers, stale rejection, fresh retry, invalid state rejection; temporary DEV, env -i",
+        "limitations": "Network isolation not verified; cooperative locking only; adapter not yet wired into all writers; no engine homologation"
+      }
     }
   },
-  "next": "Integrate guard with DEV progress writer and verify independent tests; recover exact inventory parameters only on material new evidence."
+  "next": "Read back integration files, audit actual DEV writers and wire adapter where applicable; inventory unchanged blocked."
 }
