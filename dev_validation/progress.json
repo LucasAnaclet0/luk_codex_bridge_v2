@@ -90,7 +90,27 @@
         "sha256_candidate": "37a705f6614a75244848bbdb6ac323df3b40e4c4131a6073d77b4ff2d623d7b1",
         "limitations": "Local process interruption only; no power-loss test, no proven VPS filesystem durability, no CI observed for this commit, no real executor restart, no authorization change. A post-replace error requires readback and reconciliation, never blind replay of external actions."
       }
+    },
+    "recovery_eligibility": {
+      "dependencies": [
+        "recovery"
+      ],
+      "state": "local_verified_pending_integration",
+      "fingerprint": "git:fbf51bcf31ef253c3eda180d569021cf6b51b1d4:6375a093e39c8839316b382cbaf1cd654971b555",
+      "attempts": 1,
+      "blocker": "Scheduler primitive tested offline, actual supervisor writers and claim/reconciliation integration still unverified.",
+      "evidence": {
+        "base_commit": "ec5e3da4766278b653be6e6b5785790e6a439b6d",
+        "baseline_blob": "4946e04f80192801eb34476bc0b4303f3038727a",
+        "candidate_blob": "fbf51bcf31ef253c3eda180d569021cf6b51b1d4",
+        "test_blob": "6375a093e39c8839316b382cbaf1cd654971b555",
+        "candidate_sha256": "c072720e094330e1a98447bf8ce18fe4d7c16a1acf0331384a3658ac4c4ce775",
+        "test_sha256": "2199792ae90a99105baa46efba5705a4540389f7acfc3ec9a33febb8fab0fc24",
+        "baseline": "5 test methods, 16 failing assertions/subtests, exit 1",
+        "candidate": "5 test methods passed, exit 0, local Linux Python 3, env -i, temporary synthetic checkpoint",
+        "limitations": "Eligibility is neither an atomic claim nor permission. Known pending/failed states and existing changed-fingerprint semantics preserved. External effects require independent reconciliation. No VPS, queue, production, or service modifications."
+      }
     }
   },
-  "next": "Reuse verified local recovery tests without repeating unchanged inputs. Read back integration evidence and identify actual DEV checkpoint writers; integrate CAS and recovery where permitted, validate fresh independent project work across two real resumed cycles with durable evidence. Preserve blocked inventory fingerprint, no self-authorization, no production or general VPS executor activation."
+  "next": "Integrate recovery and scheduling safety into actual existing DEV writers using pinned sources; verify claims and reconciliation before real retries. Do not duplicate the separately prepared Codex queue reconciliation or execute/delete its pending tasks without specific approval."
 }

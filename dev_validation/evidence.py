@@ -23,6 +23,11 @@ def validate(root, records, required):
 def eligible(task, tasks, fingerprint, now):
     if any(tasks.get(d, {}).get("state") != "verified" for d in task["dependencies"]):
         return False
+    # Do not schedule unresolved or unknown states, even on changed inputs.
+    # Recovery must reconcile the earlier attempt before making it pending.
+    # Eligibility is not execution authorization or an atomic claim.
+    if task.get("state") not in ("pending", "failed", "verified", "blocked"):
+        return False
     if task["fingerprint"] != fingerprint:
         return True
     if task["state"] in ("verified", "blocked"):
