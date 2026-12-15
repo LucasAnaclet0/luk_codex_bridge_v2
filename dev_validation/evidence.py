@@ -41,6 +41,12 @@ def save(path, state):
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
+        # A successful return must also persist the directory entry on Linux.
+        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
     finally:
         if os.path.exists(tmp):
             os.unlink(tmp)
