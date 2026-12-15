@@ -68,7 +68,29 @@
         "result": "2/2 unittest, 0.030s; two actual forked writers, stale rejection, fresh retry, invalid state rejection; temporary DEV, env -i",
         "limitations": "Network isolation not verified; cooperative locking only; adapter not yet wired into all writers; no engine homologation"
       }
+    },
+    "recovery": {
+      "dependencies": [
+        "integration"
+      ],
+      "state": "local_verified_pending_integration",
+      "fingerprint": "git:4946e04f80192801eb34476bc0b4303f3038727a:72bb6b5a9531542e483f588ffb33eceb68ae5228",
+      "attempts": 1,
+      "blocker": "Actual DEV writers and real mission resumption not yet demonstrated; no approved general VPS executor route.",
+      "evidence": {
+        "commit": "5cc56aee9a1769a0e49f0d4b57e8b2d871326ee6",
+        "baseline": "2/4 passed; 2 expected failures",
+        "candidate": "4/4 passed in local Linux, separate abruptly exited subprocesses before/after replace, stale CAS rejection, directory sync ordering and ambiguous write readback",
+        "source_blobs": [
+          "cfc45f99de14de3213811abbe7dea54b058360fd",
+          "931b768d728338c98427fe9ab2b5dd9c6e543826",
+          "edae087c05847bf142c3a9a3e404a9ab1d0b804d"
+        ],
+        "sha256_test": "26f9fc6a19cd68826e9b26723bc3adc8b179c52e0cd183aeb6a1b36b403e2926",
+        "sha256_candidate": "37a705f6614a75244848bbdb6ac323df3b40e4c4131a6073d77b4ff2d623d7b1",
+        "limitations": "Local process interruption only; no power-loss test, no proven VPS filesystem durability, no CI observed for this commit, no real executor restart, no authorization change. A post-replace error requires readback and reconciliation, never blind replay of external actions."
+      }
     }
   },
-  "next": "Read back integration files, audit actual DEV writers and wire adapter where applicable; inventory unchanged blocked."
+  "next": "Reuse verified local recovery tests without repeating unchanged inputs. Read back integration evidence and identify actual DEV checkpoint writers; integrate CAS and recovery where permitted, validate fresh independent project work across two real resumed cycles with durable evidence. Preserve blocked inventory fingerprint, no self-authorization, no production or general VPS executor activation."
 }
