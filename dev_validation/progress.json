@@ -127,7 +127,28 @@
         "candidate": "5 test methods passed, exit 0, local Linux Python 3, env -i, temporary synthetic checkpoint",
         "limitations": "Eligibility is neither an atomic claim nor permission. Known pending/failed states and existing changed-fingerprint semantics preserved. External effects require independent reconciliation. No VPS, queue, production, or service modifications."
       }
+    },
+    "supervisor_recovery_contract": {
+      "dependencies": [
+        "recovery"
+      ],
+      "state": "characterized_pending_real_adapter_evidence",
+      "fingerprint": "sha256:d43a394452798e55a1c3ed345ad48b8b4da6709ba94d22099e9dd81ef5656be2:121386f61da0d364506431f1760e0065a7387680ac7e5eadb25a433a09aa6c78",
+      "attempts": 1,
+      "evidence": {
+        "terminal_plan": "86f262d75760b7c7b8e34eef4871585745e83202183d773f733e8ffa0f8aee63",
+        "returncode": 0,
+        "timeout": false,
+        "output_truncated": false,
+        "supervisor_source_sha256": "d43a394452798e55a1c3ed345ad48b8b4da6709ba94d22099e9dd81ef5656be2",
+        "adapter_manifest_path": "/home/ubuntu/luk-worker-integration-dev.64zbvec_/supervisor-qualification.0w1hj4gl/mission-dev-final/qualification-final/integration-dev.armttyvq/manifest.sha256",
+        "adapter_manifest_sha256": "c8151aca1d2b5df1893500e681c3c958950680e6cd8c3b4c056c1d83ea1a2d2e",
+        "result": "2/2 local characterization tests passed in 0.138s, real separate subprocess exits 73 after synthetic effect; same fingerprint deferred, changed fingerprint retries immediately with two synthetic effects. Exact supervisor save/local_dev_cycle excerpts from terminal response; actual callbacks not executed.",
+        "test_blob": "2d7fc506b143f8ee510b164663142823c646b773",
+        "test_sha256": "121386f61da0d364506431f1760e0065a7387680ac7e5eadb25a433a09aa6c78",
+        "limitations": "Supervisor already fsyncs file and directory. No proven production duplicate effect, no modification of scheduler semantics, no real Codex interruption. Manifest located but entries/source contract not returned by top-level glob. Historical CRASH_PASS/LOCK_PASS/FENCE_PASS/SQLITE_PASS reported on Dec 12; no exact underlying receipt recovered; do not claim integrated gate."
+      }
     }
   },
-  "next": "Phase 4 gate remains open: actual executor interruption/reconciliation and integration of DEV writer still lack direct evidence. Do not replay completed V3 fixture mission or uncertain historical mission. Reuse existing qualification evidence and approved scope; obtain specific approval only for a necessary controlled operation. Existing plan 86f262d75760b7c7b8e34eef4871585745e83202183d773f733e8ffa0f8aee63 is a read-only source contract recovery plan, not a recovery test; execution not confirmed. No production changes."
+  "next": "Recover and validate the existing pinned adapter manifest entries and the historical crash/lock/fence/SQLite evidence, then decide whether real recovery gate is satisfied. No repeat of 86f262d7, no new mission or replay, no production changes. Reconcile non-idempotent uncertain effects before any proposed retry-policy change."
 }
