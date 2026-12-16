@@ -146,9 +146,30 @@
         "result": "2/2 local characterization tests passed in 0.138s, real separate subprocess exits 73 after synthetic effect; same fingerprint deferred, changed fingerprint retries immediately with two synthetic effects. Exact supervisor save/local_dev_cycle excerpts from terminal response; actual callbacks not executed.",
         "test_blob": "2d7fc506b143f8ee510b164663142823c646b773",
         "test_sha256": "121386f61da0d364506431f1760e0065a7387680ac7e5eadb25a433a09aa6c78",
-        "limitations": "Supervisor already fsyncs file and directory. No proven production duplicate effect, no modification of scheduler semantics, no real Codex interruption. Manifest located but entries/source contract not returned by top-level glob. Historical CRASH_PASS/LOCK_PASS/FENCE_PASS/SQLITE_PASS reported on Dec 12; no exact underlying receipt recovered; do not claim integrated gate."
-      }
+        "limitations": "Supervisor already fsyncs file and directory. No proven production duplicate effect, no modification of scheduler semantics, no real Codex interruption. Manifest located but entries/source contract not returned by top-level glob. Historical CRASH_PASS/LOCK_PASS/FENCE_PASS/SQLITE_PASS reported on Dec 12; no exact underlying receipt recovered; do not claim integrated gate.",
+        "manifest_readback": {
+          "plan_sha256": "bb113230a5f479e6b50a6c40ba534f74c1923468c8622c83d375c51b69045c58",
+          "result": "EXECUTED",
+          "returncode": 0,
+          "timed_out": false,
+          "output_truncated": false,
+          "records": 18,
+          "hash_matches": 16,
+          "hash_mismatches_observed": 0,
+          "skipped": 2,
+          "skip_reason": "NON_SOURCE_EVIDENCE_RECORD_SKIPPED",
+          "verified_blobs_sha256": {
+            "app/approved_task.py": "28c661b6ce845449be71e91df20cda6806c448d26db5ab1bf6f29e112ff5e6e4",
+            "app/worker.py": "93cc5a30468b5b9bb905f2a6bdd3e7b24eac48e628f0d05d1e5eccfb5a09a4cc",
+            "app/database.py": "b0a11cbb24c16695351870544d844500fdbf4844749fc00f22a7df9267d5e874",
+            "app/test_adapter.py": "0f9f8b769ebc0d85c9270eefa7cabddd9e9539c61f1595ae70e769c9aa09c7cb",
+            "receipt.json": "5d42824deca6162e224f2b0a3ed5f41f214d98b6bc0a80b75e713fa4664a0718"
+          },
+          "limitations": "The manifest and 16 eligible files match. Receipt content was not returned except absence of exact-line markers in the permitted filter. No full 18/18 certification, runtime recovery, or claim that the real Codex interrupted. Historical reports distinguish three simulated adapter tests and 32 regressions from the real V3 uncertain result rejected by source validation. Prior history alone does not close this gate."
+        }
+      },
+      "blocker": "Manifest integrity is verified for 16 eligible files, but no successful controlled interruption/recovery of a real Codex mission through the same adapter is evidenced. Do not repeat manifest inspection or completed mission. No authority to execute a new remote test under the prior read-only plan."
     }
   },
-  "next": "Recover and validate the existing pinned adapter manifest entries and the historical crash/lock/fence/SQLite evidence, then decide whether real recovery gate is satisfied. No repeat of 86f262d7, no new mission or replay, no production changes. Reconcile non-idempotent uncertain effects before any proposed retry-policy change."
+  "next": "Phase 4 remains open. Preserve immutable historical receipts. The remaining gate is a specifically authorized, bounded DEV real-executor interruption/reconciliation validation with one logical mission, no blind retry and verified isolation, using existing adapter/launcher. The exact adapter invocation and test procedure are not yet available; do not fabricate or create speculative plans. Do not promote level 3 or mark phase 4 complete."
 }
