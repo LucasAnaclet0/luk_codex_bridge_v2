@@ -88,7 +88,24 @@
         ],
         "sha256_test": "26f9fc6a19cd68826e9b26723bc3adc8b179c52e0cd183aeb6a1b36b403e2926",
         "sha256_candidate": "37a705f6614a75244848bbdb6ac323df3b40e4c4131a6073d77b4ff2d623d7b1",
-        "limitations": "Local process interruption only; no power-loss test, no proven VPS filesystem durability, no CI observed for this commit, no real executor restart, no authorization change. A post-replace error requires readback and reconciliation, never blind replay of external actions."
+        "limitations": "Local process interruption only; no power-loss test, no proven VPS filesystem durability, no CI observed for this commit, no real executor restart, no authorization change. A post-replace error requires readback and reconciliation, never blind replay of external actions.",
+        "v3_mission_readback": {
+          "request_id": "a7bc26f481b941e3b7c1d5326a0f9e15",
+          "task_id": "9e46caf4395f47048b35252e7ae588d2",
+          "completed_record_timestamp": "2026-12-15T07:48:37+00:00",
+          "state": "completed",
+          "result_status": "audited",
+          "finding_count": 2,
+          "source": "Existing v3_dev_review status/result readback; no execution performed in this review",
+          "scope": "Allowlisted synthetic fixture source review by real Codex executor; existing result persisted and readable.",
+          "limitations": "No observed executor interruption in this mission. Prior transport errors are not proof of process start or crash. Does not certify interruption recovery or integration of DEV checkpoint writer."
+        },
+        "historical_recovery": {
+          "task_id": "93348dff4d514094bacb3ab8ae569e83",
+          "source": "Prior homologation report, not independently revalidated here",
+          "reported": "One attempt, uncertain; raw result recovered without rerun, rejected by source validation. Current general get_task returned null, which cannot establish absence in an isolated mission DB.",
+          "limitations": "No verified process interruption or successful recovered outcome."
+        }
       }
     },
     "recovery_eligibility": {
@@ -112,5 +129,5 @@
       }
     }
   },
-  "next": "Integrate recovery and scheduling safety into actual existing DEV writers using pinned sources; verify claims and reconciliation before real retries. Do not duplicate the separately prepared Codex queue reconciliation or execute/delete its pending tasks without specific approval."
+  "next": "Phase 4 gate remains open: actual executor interruption/reconciliation and integration of DEV writer still lack direct evidence. Do not replay completed V3 fixture mission or uncertain historical mission. Reuse existing qualification evidence and approved scope; obtain specific approval only for a necessary controlled operation. Existing plan 86f262d75760b7c7b8e34eef4871585745e83202183d773f733e8ffa0f8aee63 is a read-only source contract recovery plan, not a recovery test; execution not confirmed. No production changes."
 }
