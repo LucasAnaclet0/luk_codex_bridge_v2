@@ -166,10 +166,38 @@
             "receipt.json": "5d42824deca6162e224f2b0a3ed5f41f214d98b6bc0a80b75e713fa4664a0718"
           },
           "limitations": "The manifest and 16 eligible files match. Receipt content was not returned except absence of exact-line markers in the permitted filter. No full 18/18 certification, runtime recovery, or claim that the real Codex interrupted. Historical reports distinguish three simulated adapter tests and 32 regressions from the real V3 uncertain result rejected by source validation. Prior history alone does not close this gate."
+        },
+        "adapter_contract_readback": {
+          "plan_sha256": "6dc4f56407f5ad72dcd5107a8c9416019dc86c5d49feccbb2103e1e997a1cabc",
+          "returncode": 0,
+          "timed_out": false,
+          "output_truncated": false,
+          "approved_task_sha256": "28c661b6ce845449be71e91df20cda6806c448d26db5ab1bf6f29e112ff5e6e4",
+          "test_adapter_sha256": "0f9f8b769ebc0d85c9270eefa7cabddd9e9539c61f1595ae70e769c9aa09c7cb",
+          "receipt_sha256": "5d42824deca6162e224f2b0a3ed5f41f214d98b6bc0a80b75e713fa4664a0718",
+          "receipt_real_executor": "BLOCKED",
+          "contract": "run_approved(path,task_id,digest,runner=None); isolated /work database; exclusive worker lock; pending identity and prompt digest checked; exactly one pending, no running or uncertain; atomic claim then process_claimed_task.",
+          "historical_tests": [
+            "test_success_replay",
+            "test_wrong_digest",
+            "test_interrupted"
+          ],
+          "limitations": "Recovered test source uses simulated runner. Original receipt explicitly says real_executor=BLOCKED; no real interruption/recovery result in this package."
+        },
+        "v3_recovery_preparation": {
+          "request_id": "6dc4f56407f5ad72dcd5107a8c9416019",
+          "project": "fixture",
+          "objective": "recovery",
+          "prepare_outcome": "INTERNAL_ERROR_NO_RECEIPT",
+          "status_outcome": "INTERNAL_ERROR_NO_RECEIPT",
+          "last_readback_date": "2026-12-17",
+          "execution_requested": false,
+          "manifest_confirmed": false,
+          "rule": "Do not resubmit prepare or execute an unknown mission. Read-only status reconciliation first. A source review objective alone is not a real interruption test."
         }
       },
-      "blocker": "Manifest integrity is verified for 16 eligible files, but no successful controlled interruption/recovery of a real Codex mission through the same adapter is evidenced. Do not repeat manifest inspection or completed mission. No authority to execute a new remote test under the prior read-only plan."
+      "blocker": "Original adapter receipt explicitly blocks real executor; new V3 preparation has no receipt and read-only lookup still fails. Do not replay or infer that an audit with recovery objective validates interruption."
     }
   },
-  "next": "Phase 4 remains open. Preserve immutable historical receipts. The remaining gate is a specifically authorized, bounded DEV real-executor interruption/reconciliation validation with one logical mission, no blind retry and verified isolation, using existing adapter/launcher. The exact adapter invocation and test procedure are not yet available; do not fabricate or create speculative plans. Do not promote level 3 or mark phase 4 complete."
+  "next": "Phase 4 remains open. Existing hourly automation LUK — Evolução até nível 6 tracks the uncertain V3 request by read-only lookup; confirmed enabled, latest recorded scheduled run completed 2026-12-17T09:14:08.995712Z, not evidence of mission completion. Reuse existing contract and receipts, no repeated inspections or preparation, no new execution until identity/state and exact controlled recovery procedure are confirmed. Continue independent authorized DEV work when eligible; no change to production, campaign, credentials, controls, or budget."
 }
